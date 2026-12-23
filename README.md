@@ -115,7 +115,7 @@ The pages are plain HTML, CSS and JavaScript. The font (Open Sans), the Supabase
 
 ## 🚧 Status
 
-**On hold (Plan A, Chef 15.11). Nothing is deployed.** The Boardroom is built, but its Cloudflare Worker has not been deployed and `config.js` still holds a placeholder for the Worker address. When it is taken off hold: deploy the Worker and add its address to `config.js`.
+**On hold (Plan A, Chef 15.11). The pages are live at threadcommand.center (domain connected via Cloudflare on GitHub Pages), but the Worker is not deployed.** The Boardroom is built, but its Cloudflare Worker has not been deployed and `config.js` still holds a placeholder for the Worker address. When it is taken off hold: deploy the Worker and add its address to `config.js`.
 
 Full setup steps and the current state are in [SETUP.md](./SETUP.md).
 

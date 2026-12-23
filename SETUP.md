@@ -9,11 +9,11 @@ Names only. No secret values are written in this file. Written to the Cooking La
 
 Repo: `Anica-blip/3c-boardroom-hq`. Caelum's private workspace, where Chef and Caelum meet: a slide-out chat with Caelum, a document panel (copy and download as `.md`), a bookshelf of folders whose files can be opened, edited and saved, and dated session minutes.
 
-**Status: ON HOLD (Plan A, Chef 15.11). Nothing is deployed.** Facts checked on 23.12.2026:
+**Status: ON HOLD (Plan A, Chef 15.11). The pages are live at `https://threadcommand.center/` (domain connected via Cloudflare on GitHub Pages); the Worker is not deployed.** Facts checked on 23.12.2026:
 
 - No Boardroom Worker exists in Cloudflare (the account's Worker list has none).
 - `config.js` still holds the placeholder `YOUR_WORKER_URL` for the Worker address, so the chat, minutes and bookshelf cannot reach any Worker.
-- Not checked: whether GitHub Pages is switched on for `threadcommand.center`.
+- GitHub Pages: live, with the domain `threadcommand.center` connected via Cloudflare.
 
 ## 2. Addresses
 
@@ -28,7 +28,7 @@ Repo: `Anica-blip/3c-boardroom-hq`. Caelum's private workspace, where Chef and C
 
 | Service | Used for |
 |---|---|
-| GitHub Pages | Hosts the pages (planned; status not checked) |
+| GitHub Pages, with the domain on Cloudflare | Hosts the pages at `threadcommand.center` (live; domain connected via Cloudflare on GitHub Pages) |
 | Supabase project 3C Control Center (`uqyqpwhkzlhqxcqajhkn`) | GitHub sign-in and the six `caelum_` tables |
 | GitHub | Sign-in provider, through Supabase |
 | Cloudflare Worker `caelum-boardroom-hq` | Not deployed. Would stream Caelum's replies and read and save Boardroom files |
@@ -99,7 +99,7 @@ GitHub sign-in through Supabase (section 4).
 
 ## 7. Deploy
 
-- **Pages:** not checked. Planned: repo Settings, Pages, deploy from `main`, folder `/ (root)`, custom domain `threadcommand.center` (the `CNAME` file is in the repo).
+- **Pages:** live; domain connected via Cloudflare on GitHub Pages. It serves from the repo with the custom domain `threadcommand.center` (the `CNAME` file is in the repo), so a push to `main` updates the live pages.
 - **Worker:** by hand with Wrangler (section 5). Nothing is automatic.
 - **After the domain is in place:** the Supabase redirect list and `config.js` `WORKER_URL` must match it.
 - **Live check (when off hold):** open the address signed out (it should go to the sign-in page), sign in as the owner, open the chat and send a message, open the bookshelf and save a file.
@@ -113,11 +113,11 @@ GitHub sign-in through Supabase (section 4).
 | Pages in a headless Chrome (23.12.2026, desktop and phone width, with stand-ins for Supabase) | `login.html` and `index.html` load with no page errors; the font, the Supabase library and `marked` come from the repo (`marked.parse` turns Markdown into HTML); no request leaves the site |
 | Real sign-in, chat, bookshelf, minutes | Not tested (no Worker to talk to) |
 | Worker | Not tested (not deployed) |
-| GitHub Pages, Supabase redirect list, R2 contents | Not checked |
+| Supabase redirect list, R2 contents | Not checked |
 
 ## 9. Open points
 
-- **On hold.** Nothing runs until the Worker is deployed and `WORKER_URL` is set.
+- **On hold.** The pages are live, but the chat, minutes and bookshelf do nothing until the Worker is deployed and `WORKER_URL` is set.
 - The pages do not check for the owner (section 6); the lock depends on the Worker and the table policies.
 - `worker/wrangler.toml` comments say to set a secret `SUPABASE_SERVICE_ROLE_KEY`; the code does not read it (section 5 lists what it reads).
 - This app has no row in the Workers and Logins register (no Worker yet, but the sign-in exists; session name in section 6).
@@ -127,5 +127,5 @@ GitHub sign-in through Supabase (section 4).
 
 | Date | Change | By |
 |---|---|---|
-| 23.12.2026 | README: Status written as on hold (Plan A, Chef 15.11, nothing deployed); How It Is Built, File Structure, Security and Privacy and Documentation sections added. SETUP.md rewritten to section G | Champ, on Chef's word (Chief's report 23.12) |
+| 23.12.2026 | README: Status written as on hold (Plan A, Chef 15.11; pages live, Worker not deployed); How It Is Built, File Structure, Security and Privacy and Documentation sections added. SETUP.md rewritten to section G | Champ, on Chef's word (Chief's report 23.12) |
 | 23.12.2026 | Self-hosted the font, the Supabase library and marked (`css/fonts.css`, `fonts/`, `vendor/`); Google Fonts and CDN links removed from `index.html`, `login.html` and `css/styles.css` | Champ, on Chef's word |
