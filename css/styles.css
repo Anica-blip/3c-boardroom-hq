@@ -1,6 +1,6 @@
 /* ─── 3C Boardroom HQ — Global Styles ─────────────────────────────────────── */
 
-@import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&display=swap');
+@import url('fonts.css');
 
 :root {
     --boardroom-bg:   url('../public/boardroom-bg.jpg');

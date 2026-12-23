@@ -58,7 +58,7 @@ It is where brand decisions are made, strategy is filed, and Caelum operates as 
 
 ---
 
-## 🧱 Tech Stack
+## 🧱 How It Is Built
 
 | Part | What it does |
 |---|---|
@@ -67,16 +67,57 @@ It is where brand decisions are made, strategy is filed, and Caelum operates as 
 | **Cloudflare Worker** | Streams Caelum's replies from Claude (Anthropic), and reads and saves Boardroom files |
 | **Cloudflare R2** | Bucket `3c-boardroom-hq`: brain file, skills, minutes and bookshelf files |
 
-The Claude API key lives only in the Worker as a secret, never in the browser. The Worker checks the Supabase login on every request and only lets Chef's account through.
+The pages are plain HTML, CSS and JavaScript. The font (Open Sans), the Supabase sign-in library and the Markdown reader (`marked`) are copied into the repo (`fonts/`, `vendor/`) and served from the app itself, so nothing is loaded from Google or a CDN.
+
+---
+
+## 📁 File Structure
+
+```
+3c-boardroom-hq/
+├── index.html            # The Boardroom (chat, document panel, bookshelf)
+├── login.html            # GitHub sign-in
+├── config.js             # Public settings: Supabase URL and anon key, Worker address
+├── css/                  # styles.css, bookshelf.css, sidebar.css, fonts.css
+├── js/                   # app.js, auth.js, bookshelf.js, chat.js, supabaseAPI.js
+├── fonts/                # Open Sans (self-hosted)
+├── vendor/               # Supabase library and marked (self-hosted)
+├── public/               # Images, favicon, background
+├── sql/schema.sql        # The six Supabase tables
+├── worker/               # worker.js and wrangler.toml (Cloudflare Worker)
+├── CNAME                 # threadcommand.center
+├── LEGAL_DISCLAIMER.md
+├── LICENSE
+├── README.md             # This file
+└── SETUP.md              # Setup, status, sign-in and deployment guide
+```
+
+---
+
+## 🔐 Security and Privacy
+
+- **Private workspace.** It is for Chef and Caelum only. The pages ask for a GitHub sign-in through Supabase.
+- **The Worker is the owner lock.** Every request to the Worker (except the browser's preflight check) must carry a Supabase sign-in, and only the one account set as `ALLOWED_USER_ID` gets through.
+- **Database.** The six `caelum_` tables have row-level security switched on in Supabase. The page itself only checks that someone is signed in; it does not ask for the owner.
+- **No secrets in the repo.** Only the public Supabase URL and anon key are in `config.js`. The Claude API key and the Worker's other keys are Worker secrets, never in the browser.
+- **What is stored.** Chat sessions and messages go to Supabase; brain, skill, minutes and bookshelf files go to R2. The text of a chat is sent to Claude (Anthropic) through the Worker to produce the reply.
+- **No outside hosts for fonts or scripts.** Visitors' browsers do not contact Google or a CDN to show the pages.
+
+---
+
+## 📖 Documentation
+
+- **[SETUP.md](./SETUP.md)** - Status, addresses, outside services, Supabase, Worker, sign-in, deployment, tests, open points
+- **[sql/schema.sql](./sql/schema.sql)** - The six Supabase tables
+- **[LEGAL_DISCLAIMER.md](./LEGAL_DISCLAIMER.md)** and **[LICENSE](./LICENSE)** - MIT License, see LICENSE for details
 
 ---
 
 ## 🚧 Status
 
-The Boardroom is built and waiting to be connected. Still to do:
-- Deploy the Worker and add its URL to `config.js`
+**On hold (Plan A, Chef 15.11). Nothing is deployed.** The Boardroom is built, but its Cloudflare Worker has not been deployed and `config.js` still holds a placeholder for the Worker address. When it is taken off hold: deploy the Worker and add its address to `config.js`.
 
-Full setup steps are in [SETUP.md](./SETUP.md).
+Full setup steps and the current state are in [SETUP.md](./SETUP.md).
 
 ---
 
